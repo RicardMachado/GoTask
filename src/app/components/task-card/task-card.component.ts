@@ -11,9 +11,13 @@ export class TaskCardComponent {
   private readonly _modalControllerService = inject(ModalControllerService)
 
   openEditTaskModal() {
-    this._modalControllerService.openEditTaskModal({
+    const dialogRef = this._modalControllerService.openEditTaskModal({
       name: 'Sample Task',
       description: 'This is a sample task description.',
+    })
+
+    dialogRef.closed.subscribe((taskForm) => {
+      console.log('Tarefa Editada ==>', taskForm)
     })
   }
 }
