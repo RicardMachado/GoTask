@@ -6,7 +6,7 @@
       class="ml-auto cursor-pointer"
       src="images/icon-close.svg"
       alt="icon-close"
-      (click)="closeModal()"
+      (click)="onCloseModal()"
     >
   </div>
 
@@ -29,6 +29,7 @@
       <div class="flex items-start gap-2">
         <div class="flex flex-col w-full">
           <input
+            #commentInput
             class="rounded-lg border border-[#D1D5DB] p-3 bg-white flex-1 text-sm font-light"
             type="text"
             placeholder="Adicione um comentário"
@@ -63,7 +64,10 @@
                 <p class="font-normal text-xs text-[#9CA3AF]">
                   Comentado há 10 min atrás
                 </p>
-                <p class="font-semibold text-xs underline underline-offset-2 cursor-pointer">
+                <p
+                  class="font-semibold text-xs underline underline-offset-2 cursor-pointer"
+                  (click)="onRemoveComment(comment.id)"
+                >
                   Apagar
                 </p>
               </div>

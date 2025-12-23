@@ -1,3 +1,4 @@
+import { SlicePipe } from '@angular/common'
 import { Component, Input, inject } from '@angular/core'
 import type { ITask } from '../../interfaces/task.interface'
 import { ModalControllerService } from '../../services/modal-controller.service'
@@ -5,7 +6,7 @@ import { TaskService } from '../../services/task.service'
 
 @Component({
   selector: 'app-task-card',
-  imports: [],
+  imports: [SlicePipe],
   templateUrl: './task-card.component.html',
   styleUrl: './task-card.component.css',
 })
@@ -33,11 +34,22 @@ export class TaskCardComponent {
   }
 
   openTaskCommentsModal() {
-    this.task.comments = [
-      { id: '1', content: 'First comment' },
-      { id: '2', content: 'Second comment' },
-      { id: '3', content: 'Third comment' },
-    ]
-    this._modalControllerService.openTaskCommentsModal(this.task)
+    const dialogRef = this._modalControllerService.openTaskCommentsModal(
+      this.task,
+    )
+
+    dialogRef.closed.subscribe((taskCommentsChanged) => {
+      if (taskCommentsChanged) {
+        this._taskService.updateTaskComments(
+          this.task.id,
+          this.task.status,
+          this.task.comments,
+        )
+      }
+    })
+  }
+
+  onDeleteTask() {
+    this._taskService.removeTask(this.task.id, this.task.status)
   }
 }
