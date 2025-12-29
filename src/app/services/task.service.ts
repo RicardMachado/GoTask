@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
-import { BehaviorSubject, map } from 'rxjs'
+import { BehaviorSubject, map, tap } from 'rxjs'
 import { TaskStatusEnum } from '../enums/task-status.enum'
-import { IComment } from '../interfaces/comment.interface'
+import type { IComment } from '../interfaces/comment.interface'
 import type { ITaskFormControls } from '../interfaces/task-form-controls.interface'
 import type { ITask } from '../interfaces/task.interface'
 import type { TaskStatus } from '../types/task-status'
@@ -12,22 +12,33 @@ import { generateUniqueIdWithTimestamp } from '../utils/generate-unique-id-with-
 })
 export class TaskService {
   // Tarefas em A fazer
-  private todoTasks$ = new BehaviorSubject<ITask[]>([])
-  readonly todoTasks = this.todoTasks$
-    .asObservable()
-    .pipe(map((tasks) => structuredClone(tasks)))
+  private todoTasks$ = new BehaviorSubject<ITask[]>(
+    this.loadTasksFromLocalStorage(TaskStatusEnum.TODO),
+  )
+  readonly todoTasks = this.todoTasks$.asObservable().pipe(
+    map((tasks) => structuredClone(tasks)),
+    tap((tasks) => this.saveTasksOnLocalStorage(TaskStatusEnum.TODO, tasks)),
+  )
 
   // Tarefas em Progresso
-  private inProgressTasks$ = new BehaviorSubject<ITask[]>([])
-  readonly inProgressTasks = this.inProgressTasks$
-    .asObservable()
-    .pipe(map((tasks) => structuredClone(tasks)))
+  private inProgressTasks$ = new BehaviorSubject<ITask[]>(
+    this.loadTasksFromLocalStorage(TaskStatusEnum.IN_PROGRESS),
+  )
+  readonly inProgressTasks = this.inProgressTasks$.asObservable().pipe(
+    map((tasks) => structuredClone(tasks)),
+    tap((tasks) =>
+      this.saveTasksOnLocalStorage(TaskStatusEnum.IN_PROGRESS, tasks),
+    ),
+  )
 
   // Tarefas Concluídas
-  private doneTasks$ = new BehaviorSubject<ITask[]>([])
-  readonly doneTasks = this.doneTasks$
-    .asObservable()
-    .pipe(map((tasks) => structuredClone(tasks)))
+  private doneTasks$ = new BehaviorSubject<ITask[]>(
+    this.loadTasksFromLocalStorage(TaskStatusEnum.DONE),
+  )
+  readonly doneTasks = this.doneTasks$.asObservable().pipe(
+    map((tasks) => structuredClone(tasks)),
+    tap((tasks) => this.saveTasksOnLocalStorage(TaskStatusEnum.DONE, tasks)),
+  )
 
   addTask(TaskInfos: ITaskFormControls) {
     const newTask: ITask = {
@@ -116,6 +127,27 @@ export class TaskService {
       (task) => task.id !== taskId,
     )
     currentTaskList.next(newTaskList)
+  }
+
+  private loadTasksFromLocalStorage(key: string) {
+    try {
+      const storedTasks = localStorage.getItem(key)
+
+      if (storedTasks) {
+        return JSON.parse(storedTasks)
+      }
+      return []
+    } catch (error) {
+      console.log('Error loading tasks from localStorage ==>', error)
+    }
+  }
+
+  private saveTasksOnLocalStorage(key: string, tasks: ITask[]) {
+    try {
+      localStorage.setItem(key, JSON.stringify(tasks))
+    } catch (error) {
+      console.log('Error saving tasks to localStorage ==>', error)
+    }
   }
 
   private getTaskListByStatus(taskStatus: TaskStatus) {
