@@ -7,10 +7,10 @@ import {
 } from '@angular/cdk/drag-drop'
 import { AsyncPipe } from '@angular/common'
 import { Component, inject } from '@angular/core'
-import { TaskStatusEnum } from '../../enums/task-status.enum'
-import type { ITask } from '../../interfaces/task.interface'
-import { TaskService } from '../../services/task.service'
-import type { TaskStatus } from '../../types/task-status'
+import { TaskService } from '../../../../core/services/task.service'
+import { TaskStatusEnum } from '../../../../domain/tasks/enums/task-status.enum'
+import type { ITask } from '../../../../domain/tasks/interfaces/task.interface'
+import type { TaskStatus } from '../../../../domain/tasks/types/task-status'
 import { TaskCardComponent } from '../task-card/task-card.component'
 
 @Component({

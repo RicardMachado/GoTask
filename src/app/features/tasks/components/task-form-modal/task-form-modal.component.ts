@@ -6,8 +6,8 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms'
-import type { ITaskFormControls } from '../../interfaces/task-form-controls.interface'
-import type { ITaskFormModalData } from '../../interfaces/task-form-modal-data.interface'
+import type { ITaskFormControls } from '../../../../core/interfaces/task-form-controls.interface'
+import type { ITaskFormModalData } from '../../../../core/interfaces/task-form-modal-data.interface'
 
 @Component({
   selector: 'app-task-form-modal',

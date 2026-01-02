@@ -1,9 +1,9 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog'
-import { Component, ElementRef, inject, ViewChild } from '@angular/core'
+import { Component, type ElementRef, inject, ViewChild } from '@angular/core'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
-import type { IComment } from '../../interfaces/comment.interface'
-import type { ITask } from '../../interfaces/task.interface'
-import { generateUniqueIdWithTimestamp } from '../../utils/generate-unique-id-with-timestamp'
+import type { IComment } from '../../../../domain/tasks/interfaces/comment.interface'
+import type { ITask } from '../../../../domain/tasks/interfaces/task.interface'
+import { generateUniqueIdWithTimestamp } from '../../../../shared/utils/generate-unique-id-with-timestamp'
 
 @Component({
   selector: 'app-task-comments-modal',
